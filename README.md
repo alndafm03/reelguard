@@ -19,8 +19,8 @@ Kotlin, Android SDK (minSdk 26), Gradle, Android AccessibilityService, overlays,
 Use Android Studio, a compatible JDK and Android SDK Platform 34. Consult the repository Gradle configuration for exact toolchain versions.
 
 ```bash
-git clone https://github.com/alndafm03/reelguad03.git
-cd reelguad03
+git clone https://github.com/alndafm03/reelguard.git
+cd reelguard
 ./gradlew testDebugUnitTest assembleDebug
 ```
 
