@@ -1,5 +1,49 @@
 # ReelGuard
 
+A personal Android digital wellbeing project designed to help users manage their own short-form video consumption on Instagram, Facebook and YouTube. It is not intended for Google Play distribution.
+
+## Features
+
+- Shared short-video count budgets or foreground app time budgets.
+- Notification-only and restriction modes.
+- Configurable cooldown periods and delayed relaxation of limits.
+- Per-platform detection calibration and diagnostics.
+- Local-first design; the existing documentation states that no internet permission is required.
+
+## Technology stack
+
+Kotlin, Android SDK (minSdk 26), Gradle, Android AccessibilityService, overlays, JUnit and GitHub Actions.
+
+## Build and test
+
+Use Android Studio, a compatible JDK and Android SDK Platform 34. Consult the repository Gradle configuration for exact toolchain versions.
+
+```bash
+git clone https://github.com/alndafm03/reelguad03.git
+cd reelguad03
+./gradlew testDebugUnitTest assembleDebug
+```
+
+Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
+
+## Architecture
+
+| Module | Responsibility |
+| --- | --- |
+| `core/` | Budgets, policy, session and restriction logic |
+| `platform/` | Platform-specific detection and calibration |
+| `accessibility/` | Accessibility service and overlays |
+| `data/` | Local persistence |
+| `ui/` | Settings, dashboard and diagnostics |
+
+These paths are under `app/src/main/java/com/reelguard/`.
+
+## Limitations and privacy
+
+Detection is sensitive to third-party interface changes and may miscount content. Facebook detection is particularly uncertain. Accessibility permissions are sensitive; use the app only on your own device with informed consent. This documentation revision has not independently run the Android build or device tests.
+
+## Detailed documentation (Arabic)
+
 أداة شخصية (للاستعمال الخاص، غير مخصصة للنشر على Google Play) تحدّ من مشاهدة المقاطع القصيرة في:
 **Instagram Reels** و**Facebook Reels** و**YouTube Shorts**. كل شيء محلي ولا يوجد إذن إنترنت.
 
@@ -17,8 +61,8 @@
 لا يوجد إيقاف للحماية ولا إيقاف مؤقت. **التشديد يسري فورًا، والتخفيف مؤجَّل 24 ساعة** (رفع الريلز أو الوقت، تقصير الإيقاف، وضع أخفّ، إزالة تطبيق، تبديل النظام) حتى أثناء القفل. المدة في `PolicySettings.WEAKEN_DELAY_MS`.
 القفل يحجب التطبيق المحميّ كله، والصوت قد يستمر تحته.
 
-##التقنيات المستخدمة:
- جدول يوضح Kotlin، Android SDK 34 (minSdk 26)، Gradle 9.6.0 + AGP 9.4.1، AccessibilityService، Overlay، بلا مكتبات خارجية (JUnit فقط)، وCI عبر GitHub Actions.
+## التقنيات المستخدمة
+ Kotlin، Android SDK 34 (minSdk 26)، Gradle 9.6.0 + AGP 9.4.1، AccessibilityService، Overlay، بلا مكتبات خارجية (JUnit فقط)، وCI عبر GitHub Actions.
  
 ## الكشف
 لكل تطبيق ملف في `app/src/main/assets/detection_profile_<app>.json`. المعرّفات فيها **ترشيحات غير مؤكدة** وتتغير بين إصدارات التطبيقات:
