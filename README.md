@@ -26,6 +26,29 @@ cd reelguard
 
 Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
 
+## Device walkthrough
+
+```mermaid
+flowchart LR
+    Mode{Budget mode} -->|Count| Clips[Qualifying clips]
+    Mode -->|Time| Time[Foreground time]
+    Clips --> Limit[Budget exhausted]
+    Time --> Limit
+    Limit --> Alert[Notification only]
+    Limit --> Restrict[Restriction mode]
+```
+
+For a reversible demo on your own test device, use notification-only mode and one supported app. Record the original settings before changing them.
+
+| Check | Action | Expected observation |
+| --- | --- | --- |
+| Count | View a distinct clip for less than four seconds, then advance | No qualifying view for the short visit |
+| Count | Stay on a new clip for five seconds and advance | One qualifying view if detection succeeds |
+| Time | Switch to the home screen | The selected app stops consuming foreground time |
+| Limit | Exhaust a notification-only budget | A notice appears without blocking the app |
+
+Allow for configured cooldowns before switching modes. Restore the original settings after the demo. Check the [manifest](app/src/main/AndroidManifest.xml) for service declarations and [build configuration](app/build.gradle.kts) for SDK versions.
+
 ## Architecture
 
 | Module | Responsibility |
